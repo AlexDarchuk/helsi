@@ -2,7 +2,7 @@ import { FC, ReactNode } from 'react';
 import { Typography, Box, Grid } from '@mui/material';
 import { FormattedMessage } from 'react-intl';
 
-import { ReactComponent as Logo } from '../assets/helsi-logo.svg';
+import Logo from '../assets/helsi-logo.svg?react';
 import SwitchLanguage from './SwitchLanguage';
 
 interface IAuthLayout {

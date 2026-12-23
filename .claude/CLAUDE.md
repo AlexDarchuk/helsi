@@ -9,9 +9,13 @@ npm run dev       # Start dev server (Vite)
 npm run build     # Type-check then bundle (tsc && vite build)
 npm run lint      # ESLint with zero warnings allowed
 npm run preview   # Preview production build locally
+npm test          # Run Vitest once
+npm run test:watch  # Vitest in watch mode
 ```
 
-No test suite is configured.
+Requires Node 18+ (developed on Node 22).
+
+Tests use Vitest, configured in the `test` block of `vite.config.ts`. Test files are `*.test.ts` next to the file under test.
 
 ## Architecture
 
@@ -62,7 +66,7 @@ Translation keys live in `src/languages/en.json` and `src/languages/uk.json`. Us
 
 ### SVGs
 
-Imported as React components via `vite-plugin-svgr`. Use named imports: `import { ReactComponent as MyIcon } from './icon.svg'`.
+Imported as React components via `vite-plugin-svgr`. Use a default import with the `?react` suffix (svgr 4): `import MyIcon from './icon.svg?react'`.
 
 ## Code style
 

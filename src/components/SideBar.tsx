@@ -17,7 +17,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import PeopleOutlineIcon from '@mui/icons-material/PeopleOutline';
 
-import { ReactComponent as Logo } from '../assets/helsi-logo.svg';
+import Logo from '../assets/helsi-logo.svg?react';
 import { listOfDoctors } from '../routes';
 
 const DRAWER_WIDTH = 280;

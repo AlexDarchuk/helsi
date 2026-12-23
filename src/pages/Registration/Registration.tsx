@@ -25,7 +25,14 @@ const Registration: FC = () => {
   const navigate = useNavigate();
   const { createUser, saveUserDataToFirestore } = useContext(AuthContext);
 
-  const handleRegistration = ({ email, password, name }: IRegistration) => {
+  const handleRegistration = ({
+    email,
+    password,
+    name: rawName,
+  }: IRegistration) => {
+    // The schema trims only for validation; Formik submits the raw value.
+    const name = rawName.trim();
+
     createUser({ email, password })
       .then((userCredential) => {
         return updateProfile(userCredential.user, {

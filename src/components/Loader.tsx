@@ -2,7 +2,7 @@ import { FC } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { Box } from '@mui/material';
 
-import { ReactComponent as Pulse } from '../assets/heart-pulse-fill.svg';
+import Pulse from '../assets/heart-pulse-fill.svg?react';
 
 const pulse = keyframes`
   0% {
