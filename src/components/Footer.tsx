@@ -4,7 +4,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { FormattedMessage } from 'react-intl';
 
 import { homeRoute, medicalReformRoute } from '../routes';
-import { ReactComponent as Logo } from '../assets/helsi-logo.svg';
+import Logo from '../assets/helsi-logo.svg?react';
 
 const Footer: FC = () => {
   return (

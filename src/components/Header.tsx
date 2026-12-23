@@ -18,7 +18,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import { AuthContext } from '../context/AuthContext';
 import { ProfileContext } from '../context/ProfileContext';
 import { homeRoute, profileRoute } from '../routes';
-import { ReactComponent as Logo } from '../assets/helsi-logo.svg';
+import Logo from '../assets/helsi-logo.svg?react';
 import SwitchLanguage from './SwitchLanguage';
 import Notifications from './Notifications';
 import AdminNotifications from './AdminNotifications';
