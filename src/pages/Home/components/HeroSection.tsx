@@ -12,7 +12,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { ProfileContext } from '../../../context/ProfileContext';
 import { IDoctorProfile, TProfile } from '../../../types/types';
-import { profileRoute, listOfDoctorsRoute } from '../../../routes';
+import { profileRoute, doctorsBySpecialtyRoute } from '../../../routes';
 
 type SearchOption =
   | { type: 'doctor'; label: string; id: string }
@@ -56,7 +56,9 @@ const HeroSection: FC = () => {
     if (selectedOption.type === 'doctor') {
       navigate(`${profileRoute}/${selectedOption.id}`);
     } else {
-      navigate(`${listOfDoctorsRoute}?specialty=${selectedOption.value}`);
+      navigate(
+        doctorsBySpecialtyRoute.replace(':specialty', selectedOption.value)
+      );
     }
   };
 

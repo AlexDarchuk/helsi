@@ -44,6 +44,12 @@
   "not-found": "Page not found",
   "not-found-description": "The page you are looking for doesn't exist or an other error occurred.",
 
+  "auth-error-invalid-credentials": "Incorrect email or password",
+  "auth-error-email-in-use": "An account with this email already exists",
+  "auth-error-too-many-requests": "Too many attempts. Please try again later",
+  "auth-error-network": "No connection. Check your internet and try again",
+  "auth-error-unknown": "Something went wrong. Please try again",
+
   "validation-name": "The name is too short",
   "validation-requiredName": "The 'Name' field is required",
   "validation-requiredLastName": "The 'Last name' field is required",

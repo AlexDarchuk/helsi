@@ -23,11 +23,12 @@ import { ProfileContext } from '../../context/ProfileContext';
 import useFetchUser from '../../hooks/useFetchUser';
 import Loader from '../../components/Loader';
 import Days from '../../components/Days';
+import NotFound from '../NotFound/NotFound';
 import { IDoctorProfile } from '../../types/types';
 
 const DoctorProfile: FC = () => {
   const { processApprovalStatus } = useContext(ProfileContext);
-  const { currentUser, fetchUserData } = useFetchUser();
+  const { currentUser, loading, fetchUserData } = useFetchUser();
   const { id } = useParams();
 
   useEffect(() => {
@@ -36,8 +37,13 @@ const DoctorProfile: FC = () => {
     }
   }, [fetchUserData, id]);
 
-  if (!currentUser) {
+  if (loading) {
     return <Loader />;
+  }
+
+  // Patients who never applied as a doctor have no doctor profile to show.
+  if (!currentUser?.specialty) {
+    return <NotFound height="100%" />;
   }
 
   const {
@@ -170,10 +176,9 @@ const DoctorProfile: FC = () => {
                   />
                 </Typography>
                 <Typography variant="h6" color="GrayText">
-                  <FormattedMessage
-                    id={qualification ?? ''}
-                    defaultMessage=""
-                  />
+                  {qualification && (
+                    <FormattedMessage id={qualification} defaultMessage="" />
+                  )}
                 </Typography>
               </Box>
             </Box>
@@ -200,7 +205,7 @@ const DoctorProfile: FC = () => {
               </Typography>
             </Box>
           </Box>
-          <Days days={days} />
+          <Days days={days ?? []} />
           {role === 'doctor' ? (
             <Box
               display="flex"

@@ -55,22 +55,26 @@ const ListOfDoctors: FC = () => {
     const doctorSpecialty = SPECIALTY.find(({ key }) => key === specialty);
 
     return (
-      <FormattedMessage id={doctorSpecialty?.key ?? ''} defaultMessage="" />
+      doctorSpecialty && (
+        <FormattedMessage id={doctorSpecialty.key} defaultMessage="" />
+      )
     );
   };
 
   const getDoctorQualification = (qualification: string) => {
-    const doctorSpecialty = QUALIFICATION.find(
+    const doctorQualification = QUALIFICATION.find(
       ({ key }) => key === qualification
     );
 
     return (
-      <FormattedMessage id={doctorSpecialty?.key ?? ''} defaultMessage="" />
+      doctorQualification && (
+        <FormattedMessage id={doctorQualification.key} defaultMessage="" />
+      )
     );
   };
 
   const sortedDays = (days: string[]) => {
-    return days.sort((a, b) => {
+    return [...days].sort((a, b) => {
       return (
         WORKING_DAYS.findIndex((day) => day.key === a) -
         WORKING_DAYS.findIndex((day) => day.key === b)
@@ -148,7 +152,7 @@ const ListOfDoctors: FC = () => {
           <TableBody>
             {doctorsList.map((row) => (
               <StyledTableRow
-                key={row.name}
+                key={row.userID}
                 sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
               >
                 <StyledTableCell component="th" scope="row">
@@ -165,7 +169,7 @@ const ListOfDoctors: FC = () => {
                 <StyledTableCell align="right">{row.endTime}</StyledTableCell>
                 <StyledTableCell align="right">
                   <Box display="flex" justifyContent="end" gap="2px">
-                    {sortedDays(row.days).map((day) => (
+                    {sortedDays(row.days ?? []).map((day) => (
                       <Chip
                         key={day}
                         label={intl.formatMessage({

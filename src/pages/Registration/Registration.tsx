@@ -1,9 +1,9 @@
 import { FC, useContext } from 'react';
 import { updateProfile } from 'firebase/auth';
-import { Avatar, Typography, Button, Box, Link } from '@mui/material';
+import { Alert, Avatar, Typography, Button, Box, Link } from '@mui/material';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import { Formik, Form } from 'formik';
+import { Formik, Form, FormikHelpers } from 'formik';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { pink } from '@mui/material/colors';
 
@@ -11,6 +11,9 @@ import { AuthContext } from '../../context/AuthContext';
 import { loginRoute, homeRoute } from '../../routes';
 import FormikInput from '../../components/FormikInput';
 import { auth } from '../../firebaseConfig';
+import getAuthErrorId, {
+  UNKNOWN_AUTH_ERROR_ID,
+} from '../../utils/getAuthErrorId';
 
 import validationSchema from './validationSchema';
 
@@ -25,15 +28,17 @@ const Registration: FC = () => {
   const navigate = useNavigate();
   const { createUser, saveUserDataToFirestore } = useContext(AuthContext);
 
-  const handleRegistration = ({
-    email,
-    password,
-    name: rawName,
-  }: IRegistration) => {
+  // Formik re-enables the form only once the returned promise settles.
+  const handleRegistration = (
+    { email, password, name: rawName }: IRegistration,
+    { setStatus }: FormikHelpers<IRegistration>
+  ) => {
+    setStatus(undefined);
+
     // The schema trims only for validation; Formik submits the raw value.
     const name = rawName.trim();
 
-    createUser({ email, password })
+    return createUser({ email, password })
       .then((userCredential) => {
         return updateProfile(userCredential.user, {
           displayName: name,
@@ -44,7 +49,15 @@ const Registration: FC = () => {
         saveUserDataToFirestore(user, name, email);
       })
       .then(() => navigate(homeRoute))
-      .catch(console.error);
+      .catch((error) => {
+        const errorId = getAuthErrorId(error);
+
+        if (errorId === UNKNOWN_AUTH_ERROR_ID) {
+          console.error(error);
+        }
+
+        setStatus(errorId);
+      });
   };
 
   return (
@@ -70,10 +83,15 @@ const Registration: FC = () => {
           password: '',
         }}
         validationSchema={() => validationSchema(intl)}
-        onSubmit={(values) => handleRegistration(values)}
+        onSubmit={handleRegistration}
       >
-        {({ isSubmitting, isValid }) => (
+        {({ isSubmitting, isValid, status }) => (
           <Form style={{ width: '100%' }}>
+            {status && (
+              <Alert severity="error" sx={{ mt: 2 }}>
+                <FormattedMessage id={status} />
+              </Alert>
+            )}
             <FormikInput
               name="name"
               type="string"
