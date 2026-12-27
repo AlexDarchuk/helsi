@@ -3,13 +3,17 @@ import { Box, Typography } from '@mui/material';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import { FormattedMessage } from 'react-intl';
 
-const NotFound: FC = () => {
+interface INotFound {
+  height?: string;
+}
+
+const NotFound: FC<INotFound> = ({ height = '100vh' }) => {
   return (
     <Box
       display="flex"
       justifyContent="center"
       alignItems="center"
-      height="100vh"
+      height={height}
       sx={{
         background: 'linear-gradient(98.66deg, #d6e9ff 2.52%, #ffddf7)',
       }}

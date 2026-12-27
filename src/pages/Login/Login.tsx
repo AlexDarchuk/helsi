@@ -1,15 +1,18 @@
 import { FC, useContext } from 'react';
 import { getFirestore, doc, updateDoc } from 'firebase/firestore';
-import { Avatar, Typography, Button, Box, Link } from '@mui/material';
+import { Alert, Avatar, Typography, Button, Box, Link } from '@mui/material';
 import { pink } from '@mui/material/colors';
 import { Link as RouterLink, useNavigate, useLocation } from 'react-router-dom';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import { Formik, Form } from 'formik';
+import { Formik, Form, FormikHelpers } from 'formik';
 import { FormattedMessage, useIntl } from 'react-intl';
 
 import { AuthContext } from '../../context/AuthContext';
 import { registerRoute, homeRoute } from '../../routes';
 import FormikInput from '../../components/FormikInput';
+import getAuthErrorId, {
+  UNKNOWN_AUTH_ERROR_ID,
+} from '../../utils/getAuthErrorId';
 
 import validationSchema from './validationSchema';
 
@@ -24,21 +27,36 @@ const Login: FC = () => {
   const location = useLocation();
   const { signIn } = useContext(AuthContext);
 
-  const from = (location.state as { from?: Location })?.from?.pathname ?? homeRoute;
+  const from =
+    (location.state as { from?: Location })?.from?.pathname ?? homeRoute;
 
-  const handleLogin = ({ email, password }: ILogin) => {
-    signIn({ email, password })
+  // Formik re-enables the form only once the returned promise settles.
+  const handleLogin = (
+    { email, password }: ILogin,
+    { setStatus }: FormikHelpers<ILogin>
+  ) => {
+    setStatus(undefined);
+
+    return signIn({ email, password })
       .then((userCredential) => {
         const user = userCredential.user;
 
         if (user) {
           const userDocRef = doc(getFirestore(), 'users', user.uid);
-          updateDoc(userDocRef, { onlineStatus: true });
+          updateDoc(userDocRef, { onlineStatus: true }).catch(console.error);
         }
 
         navigate(from, { replace: true });
       })
-      .catch(console.error);
+      .catch((error) => {
+        const errorId = getAuthErrorId(error);
+
+        if (errorId === UNKNOWN_AUTH_ERROR_ID) {
+          console.error(error);
+        }
+
+        setStatus(errorId);
+      });
   };
 
   return (
@@ -63,10 +81,15 @@ const Login: FC = () => {
           password: '',
         }}
         validationSchema={() => validationSchema(intl)}
-        onSubmit={(values) => handleLogin(values)}
+        onSubmit={handleLogin}
       >
-        {({ isSubmitting, isValid }) => (
+        {({ isSubmitting, isValid, status }) => (
           <Form style={{ width: '100%' }}>
+            {status && (
+              <Alert severity="error" sx={{ mt: 2 }}>
+                <FormattedMessage id={status} />
+              </Alert>
+            )}
             <FormikInput
               name="email"
               type="email"

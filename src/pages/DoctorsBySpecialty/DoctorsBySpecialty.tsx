@@ -18,7 +18,7 @@ import AccessTimeOutlinedIcon from '@mui/icons-material/AccessTimeOutlined';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 import { ProfileContext } from '../../context/ProfileContext';
-import Loader from '../../components/Loader';
+import NotFound from '../NotFound/NotFound';
 import { SPECIALTIES } from '../../constants/specialties';
 import { WORKING_DAYS } from '../../constants/constants';
 import { profileRoute, homeRoute } from '../../routes';
@@ -51,14 +51,12 @@ const DoctorsBySpecialty: FC = () => {
       .map((d) => intl.formatMessage({ id: d, defaultMessage: d }).slice(0, 2))
       .join(' ');
 
-  if (!doctorsList.length && !specialty) {
-    return <Loader />;
+  if (!specialtyConfig) {
+    return <NotFound height="100%" />;
   }
 
-  const Icon = specialtyConfig?.icon;
-  const color = specialtyConfig?.color ?? '#1a9e5c';
-  const bgColor = specialtyConfig?.bgColor ?? '#e8f5ee';
-  const specialtyLabel = intl.formatMessage({ id: specialty ?? '', defaultMessage: specialty ?? '' });
+  const { key, icon: Icon, color, bgColor } = specialtyConfig;
+  const specialtyLabel = intl.formatMessage({ id: key, defaultMessage: key });
 
   return (
     <Box>

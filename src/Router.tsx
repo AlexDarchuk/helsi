@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { IntlProvider } from 'react-intl';
 
 import enMessages from './languages/en.json';
@@ -14,6 +14,7 @@ import {
   newDoctorRoute,
   userProfile,
   listOfDoctors,
+  listOfDoctorsRoute,
   doctorsBySpecialtyRoute,
 } from './routes';
 import AuthRoutes from './components/AuthRoutes';
@@ -126,6 +127,10 @@ const AppRouter: FC = () => {
                 </MainLayout>
               </ProtectedRoute>
             }
+          />
+          <Route
+            path={listOfDoctorsRoute}
+            element={<Navigate to={listOfDoctors} replace />}
           />
           <Route
             path={doctorsBySpecialtyRoute}

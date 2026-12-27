@@ -6,8 +6,10 @@ import { db } from '../firebaseConfig';
 
 const useFetchUser = () => {
   const [currentUser, setCurrentUser] = useState<TProfile | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const fetchUserData = useCallback(async (uid: string) => {
+    setLoading(true);
     const q = query(collection(db, 'users'), where('userID', '==', uid));
 
     try {
@@ -23,10 +25,12 @@ const useFetchUser = () => {
     } catch (error) {
       console.error(error);
       setCurrentUser(null);
+    } finally {
+      setLoading(false);
     }
   }, []);
 
-  return { currentUser, fetchUserData };
+  return { currentUser, loading, fetchUserData };
 };
 
 export default useFetchUser;

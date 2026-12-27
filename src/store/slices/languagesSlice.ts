@@ -1,6 +1,12 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-const appLanguage = navigator.language.split(/[-_]/)[0];
+const SUPPORTED_LANGUAGES = ['en', 'uk'];
+const DEFAULT_LANGUAGE = 'en';
+
+const browserLanguage = navigator.language.split(/[-_]/)[0];
+const appLanguage = SUPPORTED_LANGUAGES.includes(browserLanguage)
+  ? browserLanguage
+  : DEFAULT_LANGUAGE;
 
 interface LanguagesState {
   language: string;

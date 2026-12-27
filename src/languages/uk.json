@@ -44,6 +44,12 @@
   "not-found": "Сторінку не знайдено",
   "not-found-description": "Сторінка, яку ви шукаєте, не існує або сталася інша помилка.",
 
+  "auth-error-invalid-credentials": "Неправильний email або пароль",
+  "auth-error-email-in-use": "Акаунт із таким email вже існує",
+  "auth-error-too-many-requests": "Забагато спроб. Спробуйте пізніше",
+  "auth-error-network": "Немає з'єднання. Перевірте інтернет і спробуйте ще раз",
+  "auth-error-unknown": "Щось пішло не так. Спробуйте ще раз",
+
   "validation-name": "Ім'я занадто коротке",
   "validation-requiredName": "Поле 'Ім'я' є обов'язковим",
   "validation-requiredLastName": "Поле 'Прізвище' є обов'язковим для заповнення",
