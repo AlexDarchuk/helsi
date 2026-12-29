@@ -23,11 +23,11 @@ Let users search the doctors table on `/list-of-doctors`, with an empty state, a
 - `src/pages/ListOfDoctors/ListOfDoctors.tsx`: search field, clear button, empty state
 - `src/languages/en.json`, `src/languages/uk.json`: 4 `doctors-search-*` keys
 - `npm test` (53 passed), `npm run lint` and `npm run build` pass
+- Checked manually in the browser by the author: everything works
 
 ## Next
 
-- Push the branch and open a PR.
-- No browser check is recorded. To check: search in both languages, switching language with an active query, the clear button, the empty state.
+Nothing left in this ticket; see Follow-ups.
 
 ## Known issues
 
