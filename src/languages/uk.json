@@ -114,6 +114,10 @@
   "working-days": "Робочі дні",
 
   "list-of-doctors": "Cписок лікарів",
+  "doctors-search-label": "Пошук лікарів",
+  "doctors-search-placeholder": "Ім'я лікаря або спеціальність",
+  "doctors-search-clear": "Очистити пошук",
+  "doctors-search-empty": "За вашим запитом лікарів не знайдено",
 
   "breadcrumb-home": "Головна",
   "specialty-doctors-found": "{count, plural, one {Знайдено # спеціаліста} few {Знайдено # спеціалісти} many {Знайдено # спеціалістів} other {Знайдено # спеціалістів}}",

@@ -114,6 +114,10 @@
   "working-days": "Working days",
 
   "list-of-doctors": "List of Doctors",
+  "doctors-search-label": "Search doctors",
+  "doctors-search-placeholder": "Doctor name or specialty",
+  "doctors-search-clear": "Clear search",
+  "doctors-search-empty": "No doctors match your search",
 
   "breadcrumb-home": "Home",
   "specialty-doctors-found": "{count, plural, one {# specialist found} other {# specialists found}}",

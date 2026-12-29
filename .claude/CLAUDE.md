@@ -73,3 +73,11 @@ Imported as React components via `vite-plugin-svgr`. Use a default import with t
 Prettier config: single quotes, semicolons, 2-space indent, `es5` trailing commas, always wrap arrow-function params.
 
 ESLint enforces `@typescript-eslint/recommended` + `react-hooks/recommended`. Lint must pass with zero warnings (`--max-warnings 0`) before committing.
+
+## Multi-session tasks
+For tasks spanning several sessions, keep `docs/tasks/<TICKET>/progress.md`
+(goal, decisions with reasons, done, next, known issues).
+- Read it at the start of a session when continuing a ticket.
+- Update it after each completed step and before every commit,
+  so it is always current even if the session ends abruptly.
+- When the ticket is finished, mark it as done and list follow-ups.

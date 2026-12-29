@@ -1,4 +1,4 @@
-import { FC, useContext } from 'react';
+import { FC, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import {
   Container,
   Box,
@@ -12,7 +12,12 @@ import {
   Chip,
   tableCellClasses,
   Button,
+  TextField,
+  InputAdornment,
+  IconButton,
 } from '@mui/material';
+import SearchIcon from '@mui/icons-material/Search';
+import ClearIcon from '@mui/icons-material/Clear';
 import { FormattedMessage, useIntl } from 'react-intl';
 import styled from 'styled-components';
 
@@ -23,6 +28,7 @@ import {
   SPECIALTY,
   WORKING_DAYS,
 } from '../../constants/constants';
+import filterDoctors from '../../utils/filterDoctors';
 
 const StyledTableCell = styled(TableCell)(() => ({
   [`&.${tableCellClasses.head}`]: {
@@ -46,19 +52,32 @@ const StyledTableRow = styled(TableRow)(() => ({
 const ListOfDoctors: FC = () => {
   const intl = useIntl();
   const { doctorsList } = useContext(ProfileContext);
+  const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const getSpecialtyLabel = useCallback(
+    (specialty: string) => {
+      const doctorSpecialty = SPECIALTY.find(({ key }) => key === specialty);
+
+      return doctorSpecialty
+        ? intl.formatMessage({ id: doctorSpecialty.key, defaultMessage: '' })
+        : '';
+    },
+    [intl]
+  );
+
+  const filteredDoctors = useMemo(
+    () => filterDoctors(doctorsList, searchQuery, getSpecialtyLabel),
+    [doctorsList, searchQuery, getSpecialtyLabel]
+  );
 
   if (!doctorsList) {
     return <Loader />;
   }
 
-  const getDoctorSpecialty = (specialty: string) => {
-    const doctorSpecialty = SPECIALTY.find(({ key }) => key === specialty);
-
-    return (
-      doctorSpecialty && (
-        <FormattedMessage id={doctorSpecialty.key} defaultMessage="" />
-      )
-    );
+  const clearSearch = () => {
+    setSearchQuery('');
+    searchInputRef.current?.focus();
   };
 
   const getDoctorQualification = (qualification: string) => {
@@ -90,6 +109,46 @@ const ListOfDoctors: FC = () => {
           defaultMessage="List of Doctors"
         />
       </Typography>
+      <TextField
+        fullWidth
+        size="small"
+        value={searchQuery}
+        onChange={(event) => setSearchQuery(event.target.value)}
+        inputRef={searchInputRef}
+        placeholder={intl.formatMessage({
+          id: 'doctors-search-placeholder',
+          defaultMessage: 'Doctor name or specialty',
+        })}
+        inputProps={{
+          'aria-label': intl.formatMessage({
+            id: 'doctors-search-label',
+            defaultMessage: 'Search doctors',
+          }),
+        }}
+        InputProps={{
+          startAdornment: (
+            <InputAdornment position="start">
+              <SearchIcon />
+            </InputAdornment>
+          ),
+          endAdornment: searchQuery && (
+            <InputAdornment position="end">
+              <IconButton
+                onClick={clearSearch}
+                edge="end"
+                size="small"
+                aria-label={intl.formatMessage({
+                  id: 'doctors-search-clear',
+                  defaultMessage: 'Clear search',
+                })}
+              >
+                <ClearIcon />
+              </IconButton>
+            </InputAdornment>
+          ),
+        }}
+        sx={{ maxWidth: 400, mb: 2, backgroundColor: 'white' }}
+      />
       <TableContainer
         component={Box}
         border="1px solid lightgray"
@@ -150,7 +209,19 @@ const ListOfDoctors: FC = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {doctorsList.map((row) => (
+            {doctorsList.length > 0 && filteredDoctors.length === 0 && (
+              <StyledTableRow>
+                <StyledTableCell colSpan={8} align="center">
+                  <Typography variant="body1" color="text.secondary" py={4}>
+                    <FormattedMessage
+                      id="doctors-search-empty"
+                      defaultMessage="No doctors match your search"
+                    />
+                  </Typography>
+                </StyledTableCell>
+              </StyledTableRow>
+            )}
+            {filteredDoctors.map((row) => (
               <StyledTableRow
                 key={row.userID}
                 sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
@@ -160,7 +231,7 @@ const ListOfDoctors: FC = () => {
                 </StyledTableCell>
                 <StyledTableCell align="right">{row.email}</StyledTableCell>
                 <StyledTableCell align="right">
-                  {getDoctorSpecialty(row.specialty)}
+                  {getSpecialtyLabel(row.specialty)}
                 </StyledTableCell>
                 <StyledTableCell align="right">
                   {getDoctorQualification(row.qualification)}
